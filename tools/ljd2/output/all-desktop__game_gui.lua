@@ -324,6 +324,8 @@ function game_gui:init(w, h, game)
 	hud_pause.anchor = v(hud_pause.size.x, 0)
 	hud_pause.pos = v(sw + (IS_KR3 and 0 or -37), -21)
 	hud_pause.scale = v(0.9, 0.9)
+	-- 奥术余烬: 去掉右侧原版暂停按钮(ESC暂停功能保留)
+	hud_pause.hidden = true
 
 	local pauseview = PauseView:new()
 
@@ -2740,6 +2742,10 @@ function HudBottomView:initialize(sw, sh)
 	self.herobar = herobar
 
 	self:add_child(herobar)
+
+	-- 奥术余烬: 去掉左侧原版英雄头像+技能按钮, 改用自绘属性栏
+	herobar.hidden = true
+	powers.hidden = true
 
 	game_gui.power_1 = power_1
 	game_gui.power_2 = power_2

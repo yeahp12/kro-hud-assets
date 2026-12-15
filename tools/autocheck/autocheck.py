@@ -21,8 +21,8 @@ TESSERACT = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
 # 当前最终简化版的期望指纹（每次交付后更新）
 EXPECT = {
-    "size": 480430045,
-    "md5": "9ab0dbe26e70a1dfda236b5fe227ee69",
+    "size": 480430507,
+    "md5": "3b36a053182d8e7107b972ba28e1c96a",
     "entries": 1637,
     "identity": "arcane_ember",
     "build": "RELEASE",

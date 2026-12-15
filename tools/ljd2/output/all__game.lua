@@ -1070,6 +1070,31 @@ local TOWER_ICON = {
 function game:draw()
 	self:draw_game()
 
+	if self.store then
+		-- 奥术余烬: 左侧常驻属性栏(替代原版英雄头像+技能按钮)
+		local px, py, pw, ph = 8, 80, 240, 150
+		G.setColor(32, 20, 16, 220)
+		G.rectangle("fill", px, py, pw, ph)
+		G.setColor(140, 110, 60, 255)
+		G.setLineWidth(2)
+		G.rectangle("line", px, py, pw, ph)
+		G.setLineWidth(1)
+		G.setFont(F:f("DroidSansMono", 13))
+		G.setColor(255, 215, 0, 255)
+		G.print("ARCANE EMBER", px + 12, py + 10)
+		G.setColor(255, 255, 255, 255)
+		G.print("LIFE   " .. tostring(self.store.lives or 0), px + 12, py + 34)
+		G.print("GOLD   " .. tostring(self.store.player_gold or 0), px + 12, py + 54)
+		G.print("WAVE   " .. tostring(self.store.wave_group_number or 0) .. "/" .. tostring(self.store.wave_group_total or 0), px + 12, py + 74)
+		local lv = self.store.user_power_levels or {1,1,1}
+		G.setColor(120, 220, 120, 255)
+		G.print("SKILLS P1:" .. tostring(lv[1] or 1) .. " P2:" .. tostring(lv[2] or 1) .. " P3:" .. tostring(lv[3] or 1), px + 12, py + 98)
+		G.setColor(180, 180, 180, 255)
+		G.print("[1/2/3] cast  [U/I/O] up", px + 12, py + 120)
+		G.setColor(255, 255, 255, 255)
+		G.setFont(F:f("DroidSansMono", 13))
+	end
+
 	if self.store and self.store.hex_pick_pending and self.store.hex_options then
 		local cfg = self.store.ui_card_cfg
 
