@@ -1,0 +1,24 @@
+Kingdom Rush Origins.exe*
+*.exe
+*.msi
+*.zip
+*.bak
+*.backup
+*backup*
+*.tmp
+*.old
+*.orig
+*.pyc
+__pycache__/
+.ghconfig/
+.env
+*.token
+tools/py32/
+tools/ljbin/
+tools/ljfull/
+tools/luajit/
+tools/ghcli/
+tools/ljd2/luajit-decompiler-v2.exe
+tools/autocheck/*.png
+.agent-teams/
+CON
